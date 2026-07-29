@@ -19,7 +19,7 @@ The nice thing about Nextflow is that it keeps its various processes separate fr
 
 ### Installing
 
-* WIP. I want to make it a simple repo.zip that you can click on to download and extract and immediately run but I'm not great with Github yet, bear with me.
+* Download and extract the development release [here](https://github.com/amnalert/nf-core-yolopt/releases/tag/dev).
 
 ### Usage
 
@@ -50,12 +50,12 @@ See [here](https://docs.ultralytics.com/datasets/detect#supported-dataset-format
 
 I recommend [cvat.ai](https://www.cvat.ai) for labelling images, but one of my goals is to eventually create my own open source, locally run program for personal dataset upload, annotation, labelling, and model training, so keep an eye out.
 
-Run the pipeline using the following command in the repo directory(or replace nf-core-yolopt/ with the path/to/nf-core-yolopt/):
+Run the pipeline using the following command one above this repo directory(or replace nf-core-yolopt/ with the path/to/nf-core-yolopt/):
 ```
-nextflow run nf-core-yolopt/ -profile your_profile --param1 x --param2 x
+nextflow run ./nf-core-yolopt/ -profile your_profile --param1 x --param2 x
 ```
 
-Check the [nextflow.config](nextflow.config) file for parameter information. I currently know of a bug where if you specify models numerically on the command line(ex. --yolov8 4) it sometimes decides to make like 50 of them. I'm not sure why, but code that handles it is stored in the [trainingandvalidation](nf-core-yolopt/subworkflows/local/trainingandvalidation/main.nf) subworkflow if you want to help me figure that out. For now, if you really do want to train a bunch of models at the same time, use a profile in the config and it will avoid this bug.
+Check the [nextflow.config](nextflow.config) file for parameter information. I currently know of a bug where if you specify models numerically on the command line(ex. --yolov8 4) it sometimes decides to make like 50 of them. I'm not sure why, but code that handles it is stored in the [trainingandvalidation](subworkflows/local/trainingandvalidation/main.nf) subworkflow if you want to help me figure that out. For now, if you really do want to train a bunch of models at the same time, use a profile in the config and it will avoid this bug.
 
 ## Help
 
