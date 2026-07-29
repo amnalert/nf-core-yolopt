@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nf-core/yolopt/master/nextflow_schema.json",
+  "title": "nf-core/yolopt pipeline parameters",
+  "description": "Schema for the parameters used by the yolopt training pipeline.",
+  "type": "object",
+  "properties": {
+    "images_dir": {
+      "type": "string",
+      "format": "path",
+      "description": "Directory containing the input images for training.",
+      "default": null
+    },
+    "labels_dir": {
+      "type": "string",
+      "format": "path",
+      "description": "Directory containing YOLO label files matching the images.",
+      "default": null
+    },
+    "split": {
+      "type": "number",
+      "description": "Fraction of the paired image/label files to use for training instead of validation.",
+      "default": 0.8,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "outdir": {
+      "type": "string",
+      "description": "Directory where the pipeline results will be published.",
+      "default": "results"
+    },
+    "publish_dir_mode": {
+      "type": "string",
+      "description": "Method used to publish pipeline outputs.",
+      "default": "copy"
+    },
+    "yolov3": {
+      "type": "integer",
+      "description": "Number of YOLOv3 models to train.",
+      "default": 0
+    },
+    "yolov5": {
+      "type": "integer",
+      "description": "Number of YOLOv5 models to train.",
+      "default": 0
+    },
+    "yolov8": {
+      "type": "integer",
+      "description": "Number of YOLOv8 models to train.",
+      "default": 0
+    },
+    "yolov9": {
+      "type": "integer",
+      "description": "Number of YOLOv9 models to train.",
+      "default": 0
+    },
+    "yolov10": {
+      "type": "integer",
+      "description": "Number of YOLOv10 models to train.",
+      "default": 0
+    },
+    "yolov11": {
+      "type": "integer",
+      "description": "Number of YOLOv11 models to train.",
+      "default": 0
+    },
+    "yolov12": {
+      "type": "integer",
+      "description": "Number of YOLOv12 models to train.",
+      "default": 0
+    },
+    "yolo26": {
+      "type": "integer",
+      "description": "Number of YOLO26 models to train.",
+      "default": 0
+    },
+    "pretrained_singlet": {
+      "type": ["string", "boolean"],
+      "description": "Path to a pretrained .pt file for continued training, or false to disable.",
+      "default": false
+    },
+    "saved_models_dir": {
+      "type": "string",
+      "description": "Directory used to store saved model checkpoints.",
+      "default": "./checkpoint_saved_models"
+    },
+    "batch_size": {
+      "type": "integer",
+      "description": "Batch size used during model training.",
+      "default": 8,
+      "minimum": 1
+    },
+    "epochs": {
+      "type": "integer",
+      "description": "Number of epochs to train each model for.",
+      "default": 100,
+      "minimum": 1
+    },
+    "image_size": {
+      "type": "integer",
+      "description": "Input image size used by the model.",
+      "default": 960,
+      "minimum": 1
+    },
+    "class_names": {
+      "type": ["array", "string"],
+      "description": "List of class names or a path to a file containing them.",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "seed": {
+      "type": ["boolean", "integer"],
+      "description": "Seed value for deterministic training, or true to use a random seed.",
+      "default": false
+    },
+    "email": {
+      "type": ["string", "null"],
+      "description": "Email address for completion summaries.",
+      "default": null
+    },
+    "email_on_fail": {
+      "type": ["string", "null"],
+      "description": "Email address to send on pipeline failure.",
+      "default": null
+    },
+    "plaintext_email": {
+      "type": "boolean",
+      "description": "Send plain-text completion emails.",
+      "default": false
+    },
+    "monochrome_logs": {
+      "type": "boolean",
+      "description": "Disable ANSI colour codes in log output.",
+      "default": false
+    },
+    "version": {
+      "type": "boolean",
+      "description": "Show the pipeline version and exit.",
+      "default": false
+    },
+    "pipelines_testdata_base_path": {
+      "type": "string",
+      "description": "Base URL for nf-core test data.",
+      "default": "https://raw.githubusercontent.com/nf-core/test-datasets/"
+    },
+    "trace_report_suffix": {
+      "type": "string",
+      "description": "Suffix appended to report filenames.",
+      "default": ""
+    },
+    "config_profile_name": {
+      "type": ["string", "null"],
+      "description": "Name of the configuration profile.",
+      "default": null
+    },
+    "config_profile_description": {
+      "type": ["string", "null"],
+      "description": "Description of the configuration profile.",
+      "default": null
+    },
+    "config_profile_contact": {
+      "type": ["string", "null"],
+      "description": "Contact for the configuration profile.",
+      "default": null
+    },
+    "config_profile_url": {
+      "type": ["string", "null"],
+      "description": "URL for the configuration profile.",
+      "default": null
+    },
+    "custom_config_version": {
+      "type": "string",
+      "description": "Version of the nf-core configs repository to use.",
+      "default": "master"
+    },
+    "custom_config_base": {
+      "type": "string",
+      "description": "Base URL or path for additional custom configuration files.",
+      "default": "https://raw.githubusercontent.com/nf-core/configs/${params.custom_config_version}"
+    }
+  },
+  "definitions": {
+    "input_output_options": {
+      "title": "Input/output options",
+      "type": "object",
+      "description": "Input and output paths for the training pipeline.",
+      "properties": {
+        "images_dir": {
+          "type": "string",
+          "format": "path",
+          "description": "Directory containing the input images for training.",
+          "default": null
+        },
+        "labels_dir": {
+          "type": "string",
+          "format": "path",
+          "description": "Directory containing YOLO label files matching the images.",
+          "default": null
+        },
+        "split": {
+          "type": "number",
+          "description": "Fraction of the paired image/label files to use for training instead of validation.",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "outdir": {
+          "type": "string",
+          "description": "Directory where the pipeline results will be published.",
+          "default": "results"
+        },
+        "publish_dir_mode": {
+          "type": "string",
+          "description": "Method used to publish pipeline outputs.",
+          "default": "copy"
+        }
+      }
+    },
+    "model_options": {
+      "title": "Model options",
+      "type": "object",
+      "description": "Model training settings and model selection options.",
+      "properties": {
+        "yolov3": {
+          "type": "integer",
+          "description": "Number of YOLOv3 models to train.",
+          "default": 0
+        },
+        "yolov5": {
+          "type": "integer",
+          "description": "Number of YOLOv5 models to train.",
+          "default": 0
+        },
+        "yolov8": {
+          "type": "integer",
+          "description": "Number of YOLOv8 models to train.",
+          "default": 0
+        },
+        "yolov9": {
+          "type": "integer",
+          "description": "Number of YOLOv9 models to train.",
+          "default": 0
+        },
+        "yolov10": {
+          "type": "integer",
+          "description": "Number of YOLOv10 models to train.",
+          "default": 0
+        },
+        "yolov11": {
+          "type": "integer",
+          "description": "Number of YOLOv11 models to train.",
+          "default": 0
+        },
+        "yolov12": {
+          "type": "integer",
+          "description": "Number of YOLOv12 models to train.",
+          "default": 0
+        },
+        "yolo26": {
+          "type": "integer",
+          "description": "Number of YOLO26 models to train.",
+          "default": 0
+        },
+        "pretrained_singlet": {
+          "type": ["string", "boolean"],
+          "description": "Path to a pretrained .pt file for continued training, or false to disable.",
+          "default": false
+        },
+        "save_best": {
+          "type": "boolean",
+          "description": "Save the best checkpoint model when training stops early.",
+          "default": true
+        },
+        "saved_models_dir": {
+          "type": "string",
+          "description": "Directory used to store saved model checkpoints.",
+          "default": "./checkpoint_saved_models"
+        },
+        "batch_size": {
+          "type": "integer",
+          "description": "Batch size used during model training.",
+          "default": 8,
+          "minimum": 1
+        },
+        "epochs": {
+          "type": "integer",
+          "description": "Number of epochs to train each model for.",
+          "default": 100,
+          "minimum": 1
+        },
+        "image_size": {
+          "type": "integer",
+          "description": "Input image size used by the model.",
+          "default": 960,
+          "minimum": 1
+        },
+        "class_names": {
+          "type": ["array", "string"],
+          "description": "List of class names or a path to a file containing them.",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "seed": {
+          "type": ["boolean", "integer"],
+          "description": "Seed value for deterministic training, or true to use a random seed.",
+          "default": false
+        }
+      }
+    },
+    "boilerplate_options": {
+      "title": "Boilerplate options",
+      "type": "object",
+      "description": "Generic pipeline execution and reporting options.",
+      "properties": {
+        "email": {
+          "type": ["string", "null"],
+          "description": "Email address for completion summaries.",
+          "default": null
+        },
+        "email_on_fail": {
+          "type": ["string", "null"],
+          "description": "Email address to send on pipeline failure.",
+          "default": null
+        },
+        "plaintext_email": {
+          "type": "boolean",
+          "description": "Send plain-text completion emails.",
+          "default": false
+        },
+        "monochrome_logs": {
+          "type": "boolean",
+          "description": "Disable ANSI colour codes in log output.",
+          "default": false
+        },
+        "version": {
+          "type": "boolean",
+          "description": "Show the pipeline version and exit.",
+          "default": false
+        },
+        "pipelines_testdata_base_path": {
+          "type": "string",
+          "description": "Base URL for nf-core test data.",
+          "default": "https://raw.githubusercontent.com/nf-core/test-datasets/"
+        },
+        "trace_report_suffix": {
+          "type": "string",
+          "description": "Suffix appended to report filenames.",
+          "default": ""
+        }
+      }
+    },
+    "config_options": {
+      "title": "Config options",
+      "type": "object",
+      "description": "Configuration and profile options for the pipeline.",
+      "properties": {
+        "config_profile_name": {
+          "type": ["string", "null"],
+          "description": "Name of the configuration profile.",
+          "default": null
+        },
+        "config_profile_description": {
+          "type": ["string", "null"],
+          "description": "Description of the configuration profile.",
+          "default": null
+        },
+        "config_profile_contact": {
+          "type": ["string", "null"],
+          "description": "Contact for the configuration profile.",
+          "default": null
+        },
+        "config_profile_url": {
+          "type": ["string", "null"],
+          "description": "URL for the configuration profile.",
+          "default": null
+        },
+        "custom_config_version": {
+          "type": "string",
+          "description": "Version of the nf-core configs repository to use.",
+          "default": "master"
+        },
+        "custom_config_base": {
+          "type": "string",
+          "description": "Base URL or path for additional custom configuration files.",
+          "default": "https://raw.githubusercontent.com/nf-core/configs/${params.custom_config_version}"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/definitions/input_output_options"
+    },
+    {
+      "$ref": "#/definitions/model_options"
+    },
+    {
+      "$ref": "#/definitions/boilerplate_options"
+    },
+    {
+      "$ref": "#/definitions/config_options"
+    }
+  ]
+}

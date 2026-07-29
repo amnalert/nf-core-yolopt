@@ -1,0 +1,33 @@
+repository_type: pipeline
+
+nf_core_version: 4.0.2
+
+lint:
+  files_unchanged:
+    - assets/sendmail_template.txt
+  nextflow_config: false
+  multiqc_config: false
+  files_exist:
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
+    - nextflow_schema.json
+    - assets/multiqc_config.yml
+  schema_lint: false
+  schema_params: false
+  schema_description: false
+
+template:
+  org: nf-core
+  name: yolopt
+  description: Automatic organization of input image and label data for training YOLO
+    models with pytorch.
+  author: Ammon Larsen
+  version: 1.0.0dev
+  force: true
+  outdir: .
+  skip_features:
+    - igenomes
+    - multiqc
+    - fastqc
+    - nf_schema
+  is_nfcore: true

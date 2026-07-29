@@ -1,0 +1,11 @@
+channels:
+  - conda-forge
+  - bioconda
+  - pytorch
+  - nvidia
+dependencies:
+  - conda-forge::opencv=5.0.0
+  - conda-forge::torchvision=0.28.0
+  - pip
+  - pip:
+    - torch==2.13.0

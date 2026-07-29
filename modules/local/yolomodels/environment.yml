@@ -1,0 +1,15 @@
+name: ultralytics
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+
+dependencies:
+  - python=3.11.15
+  - pytorch=2.5.1
+  - pytorch-cuda=12.1
+  - torchvision=0.20.1
+  - ultralytics=8.4.84
+  - torchvision=0.20.1
+  - opencv=4.10.0
