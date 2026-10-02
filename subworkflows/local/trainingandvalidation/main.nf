@@ -89,7 +89,7 @@ workflow trainingAndValidation {
         def ch_expanded = ch_untrained.map { dataset, classes ->
             models_grid.collectMany { model, counts ->
                 (0..<counts).collect { run_idx ->
-                    tuple(model, run_idx, dataset, classes, 'False') // new tuple per model per numer of times model is requested
+                    tuple(model, run_idx, dataset, classes, null) // new tuple per model per numer of times model is requested
                 }
             }
         }.flatMap()
@@ -126,6 +126,8 @@ workflow trainingAndValidation {
         trueTo1(params.vitl32)
     ].sum()
 
+    ch_trained = channel.empty()
+
     if ( vitsum > 0 ) {
         y2p_out = YOLO2PYTORCH( // Crop images
             ch_untrained
@@ -159,9 +161,11 @@ workflow trainingAndValidation {
             ch_expanded.combine(ch_trainpy).map{ _m, _r, _d, _c, _s, p -> p }
         )
 
-        validated = TRANSFORMERVALIDATION(
+        //validated = TRANSFORMERVALIDATION(
+        //    trained.model_info // model, val(epochs), val(class_list)
+        //)
 
-        )
+        ch_trained = trained.model_info
     }
 
     // Swin Transformers
@@ -187,7 +191,7 @@ workflow trainingAndValidation {
     // Plus val(epochs) if necessary
 
     emit:
-    models  = trained.run_info // tuple path(model.pt), path(./run/)
+    models  = ch_trained // tuple path(model.pt), path(./run/)
     versions= ch_versions
 
 }

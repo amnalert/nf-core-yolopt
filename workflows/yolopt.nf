@@ -38,7 +38,7 @@ workflow YOLOPT {
     trainingAndValidation( ch_untrained )
 
     // Model evaluation and statistics workflow
-    modelEvaluation( trainingAndValidation.out.models )
+    // modelEvaluation( trainingAndValidation.out.models )
 
     //
     // Collate and save software versions
@@ -69,8 +69,6 @@ workflow YOLOPT {
             newLine: true
         )
     emit:
-    best_csv       = modelEvaluation.out.best_csv      // channel: [ path(best_models.csv) ]
-    trained_models = modelEvaluation.out.trained_models  // channel: [ path(models/) ]
     versions       = ch_collated_versions                 // channel: [ path(versions.yml) ]
 }
 

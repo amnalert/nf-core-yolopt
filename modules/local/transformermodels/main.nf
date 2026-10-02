@@ -5,14 +5,15 @@ process TRANSFORMERMODELS {
     container "oras://community.wave.seqera.io/library/opencv_torchvision_pip_torch:c1b55e09e2f5022f"
     conda "${moduleDir}/environment.yml"
 
+    publishDir "${params.outdir}"
+
     input:
     tuple val(model), val(run_idx), path(dataset_pt), val(classes), val(singlet)
     val(epochs)
     path(trainpy)
 
     output:
-    tuple path("${run_idx}_${file("${model}").baseName}.pt"), emit: model
-    tuple val(epochs), val(classes), emit: run_info
+    tuple path("${run_idx}_${file("${model}").baseName}.pt"), val(epochs), val(classes), emit: model_info
     tuple val("${task.process}"), val('torchvision'), eval("python -c 'import torchvision; print(torchvision.__version__)'"), topic: versions, emit: versions_torchvision
 
     when:

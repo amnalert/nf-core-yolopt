@@ -6,10 +6,13 @@ channels:
   - conda-forge
 
 dependencies:
-  - python=3.11.15
-  - pytorch=2.5.1
-  - pytorch-cuda=12.1
-  - torchvision=0.20.1
-  - ultralytics=8.4.84
-  - torchvision=0.20.1
-  - opencv=4.10.0
+  - python=3.11
+  - pip
+  - mpmath
+  - pyyaml
+  - typing_extensions
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.5.1+cu121
+      - torchvision==0.20.1+cu121
+      - ultralytics==8.4.84

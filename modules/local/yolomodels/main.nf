@@ -4,9 +4,10 @@ process YOLOMODELS {
     errorStrategy 'retry'
 
     container "oras://community.wave.seqera.io/library/ultralytics_pytorch-cuda_tqdm_torchvision_pytorch:7f30148bc92b467b"
+    conda "${moduleDir}/environment.yml"
 
     input:
-    tuple val(model), val(run_idx), path(dataset), val(classes), path(singlet)
+    tuple val(model), val(run_idx), path(dataset), val(classes), val(singlet)
     val(epochs)
 
     output:
@@ -45,13 +46,8 @@ process YOLOMODELS {
     MODEL_SUFFIX=""
 
     # Model size handling
-    if [ -n "${singlet}" ]; then
-        if [ -z "${singlet}" ]; then
-            echo "ERROR: pretrained_singlet was requested but no path was provided."
-            exit 1
-        fi
-
-        MODEL_TO_USE="${model}"
+    if [ -n "${singlet}" ] && [ -f "${singlet}" ]; then
+        MODEL_TO_USE="${singlet}"
 
     # yolov3 handling
     elif [[ "${model}" == "yolov3.pt" ]]; then
@@ -126,7 +122,7 @@ process YOLOMODELS {
         while true; do
             # Run yolo training and validation
             yolo detect train \\
-                model=\$MODEL_TO_USE \\
+                model=\$MODEL_TO_USE \
                 data=data.yaml \\
                 epochs=\$NUM_EPOCHS \\
                 batch=${params.batch_size} \\
@@ -161,7 +157,7 @@ process YOLOMODELS {
     else
         # Run yolo training and validation
         yolo detect train \\
-            model=${model} \\
+            model=\$MODEL_TO_USE \\
             data=data.yaml \\
             epochs=${epochs} \\
             batch=${params.batch_size} \\
@@ -191,8 +187,8 @@ process YOLOMODELS {
 
     stub:
     """
-    touch ${run_idx}_${model.baseName}.pt
-    mkdir -p ${run_idx}_${model.baseName}_run
+    touch ${run_idx}_${file("${model}").baseName}.pt
+    mkdir -p ${run_idx}_${file("${model}").baseName}_run
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
